@@ -1,0 +1,22 @@
+# ── Node ──────────────────────────────────────
+node_modules/
+npm-debug.log*
+
+# ── OS Junk ───────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ── Editor ────────────────────────────────────
+.vscode/
+.idea/
+*.suo
+*.user
+
+# ── Environment / Secrets ─────────────────────
+.env
+.env.local
+
+# NOTE: assets/ is intentionally NOT ignored.
+# The 242-frame JPG sequence (~35 MB) is committed directly.
+# GitHub allows repos up to 1 GB, this is well within limits.

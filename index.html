@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description"
+        content="Nike Tiger — Immersive scrollytelling experience featuring a cheetah in motion, powered by frame-by-frame dual-canvas rendering." />
+    <title>Nike Tiger — Dual Canvas Hero</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet" />
+
+    <!-- GSAP + ScrollTrigger -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+
+    <!-- Lenis Smooth Scroll -->
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.9/dist/lenis.min.js" defer></script>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ══════════════════════════════════
+       TIGER ENGINE — HERO SECTION
+  ══════════════════════════════════ -->
+    <section class="tiger-section" aria-label="Tiger scrollytelling hero">
+
+        <!-- Sticky viewport lock -->
+        <div class="tiger-sticky">
+
+            <!-- A) Ambient background — blurred cover fill -->
+            <canvas id="ambient-canvas" role="presentation" aria-hidden="true"></canvas>
+
+            <!-- B) Foreground — sharp contain-scaled main frame -->
+            <canvas id="tiger-canvas" aria-label="Animated tiger running"></canvas>
+
+        </div>
+    </section>
+
+    <!-- Main script -->
+    <script src="main.js" defer></script>
+</body>
+
+</html>

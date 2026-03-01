@@ -1,0 +1,178 @@
+/* ═══════════════════════════════════════════════════
+   TIGER ENGINE — Core Styles
+   Dual-Canvas Scrollytelling Hero
+═══════════════════════════════════════════════════ */
+
+/* ─── Reset & Root ─────────────────────────────── */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --section-height: 600vh;
+    /* scroll runway for 242 frames */
+    --ambient-blur: 24px;
+    --ambient-saturate: 1.4;
+    --feather-top: 8%;
+    --feather-bottom: 92%;
+}
+
+html {
+    scroll-behavior: auto;
+    /* Lenis takes over */
+}
+
+body {
+    background: #000;
+    color: #fff;
+    font-family: 'Inter', system-ui, sans-serif;
+    overflow-x: hidden;
+    /* Prevent scroll bounce interfering with scrub */
+    overscroll-behavior: none;
+}
+
+/* ─── Tiger Section ─────────────────────────────── */
+.tiger-section {
+    position: relative;
+    width: 100%;
+    height: var(--section-height);
+    /* tall container — provides scroll runway */
+    background: #000;
+}
+
+/* ─── Sticky Viewport Lock ──────────────────────── */
+.tiger-sticky {
+    position: sticky;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    /* GPU composite layer hint */
+    will-change: transform;
+    transform: translateZ(0);
+}
+
+/* ─── A) Ambient Canvas — full bleed cover behind ── */
+#ambient-canvas {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+
+    /* 110% oversize removes blur edge halos */
+    width: 110%;
+    height: 110%;
+
+    filter: blur(var(--ambient-blur)) saturate(var(--ambient-saturate));
+
+    /* ensure it sits behind the foreground canvas */
+    z-index: 0;
+
+    /* smooth compositing */
+    will-change: filter;
+}
+
+/* ─── B) Tiger Canvas — contained, centered, masked */
+#tiger-canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    /* Sharp subject, always centred — sizing handled in JS */
+    object-fit: contain;
+
+    z-index: 1;
+
+    /*
+    Feather mask: 8% fade at top, 8% at bottom.
+    Hides hard canvas borders and creates cinematic vignette.
+  */
+    -webkit-mask-image: linear-gradient(to bottom,
+            transparent 0%,
+            black var(--feather-top),
+            black var(--feather-bottom),
+            transparent 100%);
+    mask-image: linear-gradient(to bottom,
+            transparent 0%,
+            black var(--feather-top),
+            black var(--feather-bottom),
+            transparent 100%);
+
+    will-change: contents;
+}
+
+/* ─── Loading Overlay ───────────────────────────── */
+#tiger-loader {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: #000;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5rem;
+    transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#tiger-loader.hidden {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    /* NOTE: do NOT add display:none here — it would kill the fade transition */
+}
+
+.loader-bar-track {
+    width: 240px;
+    height: 2px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.loader-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: #fff;
+    border-radius: 2px;
+    transition: width 0.1s linear;
+}
+
+.loader-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    color: rgba(255, 255, 255, 0.5);
+    text-transform: uppercase;
+    user-select: none;
+}
+
+/* ─── Accessibility — Reduced Motion ────────────── */
+/*
+  When the user has requested reduced motion:
+  - Disable scroll scrubbing (handled in JS)
+  - Show only the first frame, statically
+  - Remove all transitions
+*/
+@media (prefers-reduced-motion: reduce) {
+
+    #tiger-canvas,
+    #ambient-canvas {
+        will-change: auto;
+    }
+
+    #tiger-loader {
+        transition: none;
+    }
+
+    .loader-bar-fill {
+        transition: none;
+    }
+}
